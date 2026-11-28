@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#161411">
+    <meta name="description" content="Central de criação da Pulsar. Stories, anúncio, roteiro e biblioteca da campanha Universo.">
+    <title>Pulsar · Central de criação</title>
+    <link rel="stylesheet" href="./app.css">
+    <link rel="stylesheet" href="./finder.css">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <link rel="icon" href="./icons/icon-192.png" type="image/png">
+    <script src="./app.js" defer></script>
+    <script src="./finder.js" defer></script>
+  </head>
+  <body id="topo">
+    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+    <header class="mast">
+      <div class="shell mastrow">
+        <a href="#topo" class="brand" aria-label="Pulsar, início"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 20 26"><path d="M10 0l2.2 9.8 7.8 3.2-7.8 3.2L10 26l-2.2-9.8L0 13l7.8-3.2z"/></svg></span><span>pulsar<span class="dot">.</span></span></a>
+        <span class="divider" aria-hidden="true"></span>
+        <span class="workspace">Central de criação</span>
+        <nav class="mastnav" aria-label="Navegação da central">
+          <a href="#stories">Stories</a>
+          <a href="#feed">Feed</a>
+          <a href="#intro">Intro</a>
+          <a href="#biblioteca">Biblioteca</a>
+        </nav>
+        <button type="button" class="finder-trigger" data-finder-open aria-label="Buscar materiais" aria-haspopup="dialog" aria-controls="pulsar-finder" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.3" cy="10.3" r="6.7"/><path d="m15.4 15.4 5.2 5.2"/></svg><span>Buscar</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+        <button class="install" type="button" data-install aria-label="Salvar como app"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-3m-5-4v12m-4-4 4 4 4-4"/></svg>Instalar app</button>
+      </div>
+      <p hidden data-install-help role="status"></p>
+    </header>
+    <main id="conteudo">
+      <section class="hero" aria-labelledby="titulo-campanha">
+        <img class="hero-img" src="assets/heroi-galaxia.webp" alt="" fetchpriority="high">
+        <div class="hero-shade"></div>
+        <div class="hero-in shell">
+          <span class="ey">Campanha em produção</span>
+          <h1 id="titulo-campanha">Universo</h1>
+          <p>Da galáxia ao interior de um vaso. Prepare os Stories, o anúncio e a intro da Pulsar Academy.</p>
+          <div class="hero-actions">
+            <a class="button copper" href="#stories">Abrir Stories<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+            <a class="button ghost" href="assets/materiais-pulsar.zip" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4.5 16.5V20h15v-3.5"/></svg>Baixar kit</a>
+          </div>
+        </div>
+        <span class="herocredit">Frame original de Universo</span>
+      </section>
+      <div class="statusbar">
+        <div class="shell">
+          <span class="status-left"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-13 0v11"/></svg><span>Produção &nbsp;/&nbsp; <strong>Pulsar Academy</strong></span></span>
+          <span data-task-count>0 de 3 concluídas</span>
+        </div>
+      </div>
+      <section class="section" id="stories" aria-labelledby="tit-stories">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <span class="ey">Instagram · 9:16</span>
+              <h2 id="tit-stories">Stories</h2>
+              <p class="sub"><span class="story-instr-desktop">Publique em sequência. Abra uma peça para conferir a arte inteira.</span><span class="story-instr-mobile">Deslize para ver os três Stories. Toque na arte para ampliar.</span></p>
+            </div>
+            <a class="textlink" href="assets/stories/previa.jpg" target="_blank" rel="noopener">Ver sequência<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          </div>
+          <div class="story-grid">
+            <div class="story-arts" role="group" aria-label="Três Stories em ordem de publicação">
+              <article class="artcard">
+                <a class="artlink" href="assets/stories/01.jpg" target="_blank" rel="noopener" aria-label="Abrir Story 01 em tamanho real"><img src="assets/stories/01-mini.webp" alt="Abertura com o interior de um vaso sanguíneo e a pergunta sobre uma galáxia" width="360" height="640" loading="lazy"></a>
+                <p class="kicker">Story 01</p>
+                <div class="artmeta">
+                  <h3>A pergunta</h3>
+                  <a class="dl-icon" href="assets/stories/01.jpg" download aria-label="Baixar Story 01, A pergunta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4.5 16.5V20h15v-3.5"/></svg></a>
+                </div>
+              </article>
+              <article class="artcard">
+                <a class="artlink" href="assets/stories/02.jpg" target="_blank" rel="noopener" aria-label="Abrir Story 02 em tamanho real"><img src="assets/stories/02-mini.webp" alt="Comparação visual da galáxia com o vaso em dois quadros de Universo" width="360" height="640" loading="lazy"></a>
+                <p class="kicker">Story 02</p>
+                <div class="artmeta">
+                  <h3>O enquadramento</h3>
+                  <a class="dl-icon" href="assets/stories/02.jpg" download aria-label="Baixar Story 02, O enquadramento"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4.5 16.5V20h15v-3.5"/></svg></a>
+                </div>
+              </article>
+              <article class="artcard">
+                <a class="artlink" href="assets/stories/03.jpg" target="_blank" rel="noopener" aria-label="Abrir Story 03 em tamanho real"><img src="assets/stories/03-mini.webp" alt="Cena vista em um celular e convite para conhecer a Pulsar Academy" width="360" height="640" loading="lazy"></a>
+                <p class="kicker">Story 03</p>
+                <div class="artmeta">
+                  <h3>O convite</h3>
+                  <a class="dl-icon" href="assets/stories/03.jpg" download aria-label="Baixar Story 03, O convite"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4.5 16.5V20h15v-3.5"/></svg></a>
+                </div>
+              </article>
+            </div>
+            <aside class="story-note">
+              <div>
+                <h3>Publicação</h3>
+                <p>Na terceira tela, adicione o adesivo de link do Instagram com o texto <strong>“Conhecer a Academy”</strong>.</p>
+              </div>
+              <button type="button" class="button line" data-copy-target="url-story"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h2"/></svg>Copiar link do Story</button>
+              <span class="copy-hidden" id="url-story">https://pulsarlabz.com.br/academy?utm_source=instagram&amp;utm_medium=organic_social&amp;utm_campaign=pulsar_academy&amp;utm_content=stories_universo</span>
+              <hr class="rule">
+              <label class="checkline"><input type="checkbox" data-task="stories"><span>Stories publicados</span></label>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="feed" aria-labelledby="tit-feed">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <span class="ey">Anúncio estático · 4:5</span>
+              <h2 id="tit-feed">Feed</h2>
+            </div>
+            <a class="textlink" href="assets/anuncio-feed.jpg" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4.5 16.5V20h15v-3.5"/></svg>Baixar anúncio</a>
+          </div>
+          <div class="feedlayout">
+            <a class="feedposter" href="assets/anuncio-feed.jpg" target="_blank" rel="noopener" aria-label="Conferir anúncio em tamanho real"><img src="assets/anuncio-feed-mini.webp" alt="Anúncio da Academy com ilustração de hérnia de disco" loading="lazy" width="500" height="625"></a>
+            <div class="feedtext">
+              <p class="kicker">Texto principal</p>
+              <p class="quote" id="texto-feed">Como explicar uma hérnia de disco em um Reel de 20 segundos? Eu começaria escolhendo o quadro em que dá pra ver o disco entre as vértebras. Aí escreveria a frase que acompanha essa imagem. Na Pulsar Academy, eu te ensino a fazer esse caminho com um tema da sua área, do roteiro à edição, sem precisar aparecer.</p>
+              <p class="named"><strong>Título</strong> &nbsp;Crie seu primeiro Reel de saúde com IA</p>
+              <p class="named"><strong>Botão no Meta</strong> &nbsp;Saiba mais</p>
+              <div class="application">
+                <button type="button" class="button solid" data-copy-target="texto-feed"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h2"/></svg>Copiar texto</button>
+                <button type="button" class="button line" data-copy-target="url-feed"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h2"/></svg>Copiar destino</button>
+              </div>
+              <span class="copy-hidden" id="url-feed">https://pulsarlabz.com.br/academy?utm_source=instagram&amp;utm_medium=paid_social&amp;utm_campaign=pulsar_academy&amp;utm_content=feed_hernia</span>
+              <label class="checkline"><input type="checkbox" data-task="feed"><span>Anúncio preparado</span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section intro" id="intro" aria-labelledby="tit-intro">
+        <div class="shell intro-layout">
+          <div>
+            <span class="ey">Roteiro · 30 segundos</span>
+            <h2 id="tit-intro">Onde eu ponho<br><em>a câmera?</em></h2>
+            <p class="sub">A intro de Renan vai do aro ao vaso e volta à tela de edição. Cada trecho tem um prompt independente. Use sua foto como referência nos clipes 1 e 3.</p>
+            <div class="intro-tools">
+              <a class="textlink" href="assets/intro-pulsar.pdf" target="_blank" rel="noopener">Abrir roteiro<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+              <a class="textlink" href="assets/prompts-intro.txt" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4.5 16.5V20h15v-3.5"/></svg>Baixar prompts</a>
+            </div>
+            <label class="checkline"><input type="checkbox" data-task="intro"><span>Intro preparada</span></label>
+          </div>
+          <div class="intro-side">
+            <details class="clip">
+              <summary><span class="clip-time">00–10 s</span><span class="clip-title">O aro</span></summary>
+              <p class="prompt" id="prompt-1">Vídeo vertical 9:16, 10 segundos, plano contínuo. Use a foto que anexei de Renan como referência de identidade. Preserve suas feições e proporções. Estúdio de ilustração científica, luz lateral quente, fundo escuro. Renan encara a lente e ergue um pequeno aro circular de metal fosco entre polegar e indicador. Aos 4 s, aproxima o aro. O foco passa dos olhos para a borda. A câmera avança devagar pelo eixo central. Aos 9 s, a abertura está centrada e ocupa cerca de dois terços da largura do quadro. Fundo bordô desfocado dentro do aro. Termine no avanço, antes que a borda saia do quadro. Mantenha mão e aro estáveis. Sem fala, texto, marca ou música.</p>
+              <button type="button" class="button ghost copy-prompt" data-copy-target="prompt-1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h2"/></svg>Copiar prompt</button>
+            </details>
+            <details class="clip">
+              <summary><span class="clip-time">10–20 s</span><span class="clip-title">O vaso</span></summary>
+              <p class="prompt" id="prompt-2">Vídeo vertical 9:16, 10 segundos. Ilustração científica 3D do interior de uma pequena artéria. Abrir com o lúmen circular centrado, ocupando dois terços da largura do quadro, com contorno na cor cobre e interior bordô, para combinar com um aro no plano anterior. A câmera atravessa esse círculo e desliza no sentido do fluxo. Mostrar a parede interna contínua e lisa e hemácias vermelhas com formato de disco bicôncavo, em escala consistente. Cabem várias lado a lado. Algumas passam perto da câmera, outras seguem ao fundo na mesma direção. Luz ilustrativa suave, textura discreta. Nos últimos dois segundos, acompanhar uma hemácia até o centro e estabilizar o enquadramento. Sem texto, som ou logotipo.</p>
+              <button type="button" class="button ghost copy-prompt" data-copy-target="prompt-2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h2"/></svg>Copiar prompt</button>
+            </details>
+            <details class="clip">
+              <summary><span class="clip-time">20–30 s</span><span class="clip-title">A tela</span></summary>
+              <p class="prompt" id="prompt-3">Vídeo vertical 9:16, 10 segundos. Use a foto que anexei de Renan como referência de identidade e preserve suas feições. No estúdio escuro, abra com um monitor de edição visto de frente, tela cinza lisa, moldura visível e cantos bem definidos. A câmera recua devagar e revela Renan ao lado do monitor, sob luz lateral quente. Nos primeiros 5 s, mantenha o monitor descoberto para receber uma captura real na edição. Aos 6 s, Renan deixa o pequeno aro de metal sobre a mesa, olha para a lente e esboça um sorriso. Encerre com o rosto em foco e espaço escuro ao lado para a assinatura. Sem interface desenhada, texto, fala, música ou logotipo.</p>
+              <button type="button" class="button ghost copy-prompt" data-copy-target="prompt-3"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h2"/></svg>Copiar prompt</button>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="section lib" id="biblioteca" aria-labelledby="tit-biblio">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <span class="ey">Acervo de produção</span>
+              <h2 id="tit-biblio">Biblioteca</h2>
+              <p class="sub">Capas, direção de campanha e métodos de marketing da Pulsar.</p>
+            </div>
+          </div>
+          <div class="library-grid">
+            <article class="library-item">
+              <a class="resource-art" href="assets/capas/consultorio.jpg" target="_blank" rel="noopener" aria-label="Abrir Capa · Consultório"><img src="assets/capas/consultorio-mini.webp" alt="" loading="lazy" style="object-position:50% 45%"></a>
+              <p class="kicker">Capa para Reel</p>
+              <h3>Capa · Consultório</h3>
+              <a class="textlink" href="assets/capas/consultorio.jpg" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4.5 16.5V20h15v-3.5"/></svg>Baixar capa</a>
+            </article>
+            <article class="library-item">
+              <a class="resource-art" href="assets/capas/universo.jpg" target="_blank" rel="noopener" aria-label="Abrir Capa · Universo"><img src="assets/capas/universo-mini.webp" alt="" loading="lazy" style="object-position:50% 45%"></a>
+              <p class="kicker">Capa para Reel</p>
+              <h3>Capa · Universo</h3>
+              <a class="textlink" href="assets/capas/universo.jpg" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4.5 16.5V20h15v-3.5"/></svg>Baixar capa</a>
+            </article>
+            <article class="library-item">
+              <a class="resource-art" href="assets/guia-pulsar.pdf" target="_blank" rel="noopener" aria-label="Abrir Direção da campanha"><img src="assets/guia-pulsar-mini.webp" alt="" loading="lazy" style="object-position:50% 39%"></a>
+              <p class="kicker">Guia em PDF</p>
+              <h3>Direção da campanha</h3>
+              <a class="textlink" href="assets/guia-pulsar.pdf" target="_blank" rel="noopener">Abrir guia<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+            </article>
+            <article class="library-item">
+              <a class="resource-art" href="assets/biblioteca.html" target="_blank" rel="noopener" aria-label="Abrir Skills da Pulsar"><div class="archive-visual"><span>62 skills</span></div></a>
+              <p class="kicker">Biblioteca de métodos</p>
+              <h3>Skills da Pulsar</h3>
+              <a class="textlink" href="assets/biblioteca.html" target="_blank" rel="noopener">Explorar biblioteca<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+            </article>
+          </div>
+          <details class="arch">
+            <summary>Outros arquivos da campanha</summary>
+            <ul>
+              <li><a class="textlink" href="assets/capas-pulsar.zip" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4.5 16.5V20h15v-3.5"/></svg>Pacote de capas · ZIP</a></li>
+              <li><a class="textlink" href="assets/textos-campanha.txt" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4.5 16.5V20h15v-3.5"/></svg>Textos da campanha · TXT</a></li>
+              <li><a class="textlink" href="assets/mapa-skills.xlsx" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4.5 16.5V20h15v-3.5"/></svg>Mapa de skills · XLSX</a></li>
+              <li><a class="textlink" href="assets/pulsar-marketing.zip" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4.5 16.5V20h15v-3.5"/></svg>Skill de marketing · ZIP</a></li>
+              <li><a class="textlink" href="assets/intro-pulsar.pdf" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4.5 16.5V20h15v-3.5"/></svg>Roteiro da intro · PDF</a></li>
+              <li><a class="textlink" href="assets/materiais-pulsar.zip" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4.5 16.5V20h15v-3.5"/></svg>Kit de publicação · ZIP</a></li>
+            </ul>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="shell">
+        <a class="brand" href="#topo" aria-label="Pulsar, início"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 20 26"><path d="M10 0l2.2 9.8 7.8 3.2-7.8 3.2L10 26l-2.2-9.8L0 13l7.8-3.2z"/></svg></span><span>pulsar<span class="dot">.</span></span></a>
+        <span class="foot-note" data-offline-status></span>
+        <a class="textlink" href="#topo">Voltar ao topo<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5m-6 6 6-6 6 6"/></svg></a>
+      </div>
+    </footer>
+    <div class="toast" role="status" aria-live="polite" data-copy-status></div>
+  </body>
+</html>

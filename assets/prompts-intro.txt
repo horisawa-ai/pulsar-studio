@@ -1,0 +1,47 @@
+PULSAR  /  ONDE EU PONHO A CÂMERA?
+
+Intro de 30 s · Vertical 9:16
+
+Antes de gerar os clipes 1 e 3, anexe a mesma foto sua como referência de rosto. Se tiver uma foto do seu estúdio, use-a nos dois. Grave a locução separadamente. O som, as legendas, a tela do editor e a assinatura Pulsar entram na montagem.
+
+ROTEIRO PARA GRAVAR — LOCUÇÃO EM PT-BR
+
+00–04 s   Onde eu ponho a câmera pra mostrar o sangue passando dentro de um vaso?
+Imagem: Rosto e aro. Renan levanta a mão até a altura dos olhos.
+
+04–10 s   Olha por aqui.
+Imagem: A lente se aproxima do aro. Corte no movimento.
+
+10–15 s   Esse espaço por onde o sangue passa se chama lúmen.
+Imagem: A borda do aro dá lugar à borda interna do vaso.
+
+15–20 s   Esses discos são hemácias. Elas levam oxigênio pelo corpo.
+Imagem: Hemácias atravessam a imagem na direção do fluxo.
+
+20–25 s   Agora olha a minha tela. Foi aqui que eu montei essa viagem.
+Imagem: O mesmo quadro reaparece na prévia da timeline real.
+
+25–30 s   Eu sou o Renan. Isso é Pulsar.
+Imagem: Renan pousa o aro. Rosto em foco e assinatura Pulsar.
+
+SOM E MONTAGEM
+
+0–10 s: ambiente do estúdio e som discreto dos dedos no aro. 10–20 s: sopro grave ilustrativo e locução à frente. 20–30 s: ambiente do estúdio e toque do aro na mesa. Deixe a assinatura respirar no final.
+
+PROMPT 1  /  O aro  /  10 segundos
+
+Vídeo vertical 9:16, 10 segundos, plano contínuo. Use a foto que anexei de Renan como referência de identidade. Preserve suas feições e proporções. Estúdio de ilustração científica, luz lateral quente, fundo escuro. Renan encara a lente e ergue um pequeno aro circular de metal fosco entre polegar e indicador. Aos 4 s, aproxima o aro. O foco passa dos olhos para a borda. A câmera avança devagar pelo eixo central. Aos 9 s, a abertura está centrada e ocupa cerca de dois terços da largura do quadro. Fundo bordô desfocado dentro do aro. Termine no avanço, antes que a borda saia do quadro. Mantenha mão e aro estáveis. Sem fala, texto, marca ou música.
+
+Na edição: Faça coincidir centro, tamanho e direção de avanço do aro e do lúmen. A troca funciona com um corte seco.
+
+PROMPT 2  /  O vaso  /  10 segundos
+
+Vídeo vertical 9:16, 10 segundos. Ilustração científica 3D do interior de uma pequena artéria. Abrir com o lúmen circular centrado, ocupando dois terços da largura do quadro, com contorno na cor cobre e interior bordô, para combinar com um aro no plano anterior. A câmera atravessa esse círculo e desliza no sentido do fluxo. Mostrar a parede interna contínua e lisa e hemácias vermelhas com formato de disco bicôncavo, em escala consistente. Cabem várias lado a lado. Algumas passam perto da câmera, outras seguem ao fundo na mesma direção. Luz ilustrativa suave, textura discreta. Nos últimos dois segundos, acompanhar uma hemácia até o centro e estabilizar o enquadramento. Sem texto, som ou logotipo.
+
+Na edição: Desenhe um sopro grave e suave sobre a passagem. Deixe a locução à frente e dissipe o efeito no corte ao estúdio.
+
+PROMPT 3  /  A tela  /  10 segundos
+
+Vídeo vertical 9:16, 10 segundos. Use a foto que anexei de Renan como referência de identidade e preserve suas feições. No estúdio escuro, abra com um monitor de edição visto de frente, tela cinza lisa, moldura visível e cantos bem definidos. A câmera recua devagar e revela Renan ao lado do monitor, sob luz lateral quente. Nos primeiros 5 s, mantenha o monitor descoberto para receber uma captura real na edição. Aos 6 s, Renan deixa o pequeno aro de metal sobre a mesa, olha para a lente e esboça um sorriso. Encerre com o rosto em foco e espaço escuro ao lado para a assinatura. Sem interface desenhada, texto, fala, música ou logotipo.
+
+Na edição: Grave sua timeline real com a cena do vaso na prévia. Aplique a captura aos quatro cantos do monitor, sincronize os quadros e insira a marca original ao lado do rosto nos últimos segundos.
