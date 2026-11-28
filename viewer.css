@@ -1,0 +1,92 @@
+.pv-open { overflow: hidden; }
+.pv {
+  --pv-ink: #f6f1e5;
+  --pv-copper: #edb992;
+  box-sizing: border-box;
+  color-scheme: dark;
+  color: var(--pv-ink);
+  background: #191c19;
+  border: 1px solid #55564c;
+  border-radius: 12px;
+  padding: 0;
+  margin: auto;
+  width: min(1080px, calc(100% - 48px));
+  height: min(900px, calc(100dvh - 54px));
+  max-height: none;
+  max-width: none;
+  overflow: hidden;
+  box-shadow: 0 20px 80px #0008;
+}
+.pv::backdrop { background: rgb(9 12 11 / 83%); }
+.pv:not([open]) { display: none; }
+.pv-frame { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.pv-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 22px 14px;
+  border-bottom: 1px solid #505047;
+}
+.pv-heading { min-width: 0; margin-right: auto; }
+.pv-type { display: block; font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--pv-copper); }
+.pv-heading h2 { margin: 2px 0 0; line-height: 1.15; font-size: clamp(20px, 2.3vw, 28px); font-weight: 550; letter-spacing: -.045em; }
+.pv svg { height: 20px; width: 20px; flex: none; }
+.pv .pv-download, .pv .pv-close, .pv .pv-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  height: 42px;
+  gap: 8px;
+  font: 550 14px/1 var(--sans, sans-serif);
+  border: 1px solid #64655a;
+  background: transparent;
+  color: var(--pv-ink);
+  cursor: pointer;
+}
+.pv .pv-download { background: #eed4b9; border-color: #eed4b9; color: #26251e; padding: 0 13px; }
+.pv .pv-close, .pv .pv-arrow { width: 42px; padding: 0; flex: none; }
+.pv .pv-close:hover, .pv .pv-arrow:hover { background: #32362e; border-color: #c5baab; }
+.pv .pv-download:hover { background: #ffe5cf; }
+.pv a:focus-visible,.pv button:focus-visible { outline: 3px solid #ffcca0; outline-offset: 3px; }
+.pv-stage {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-height: 0;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 9px 17px;
+  background: radial-gradient(ellipse at 50% 50%,#22241e,#0d100f 68%);
+  touch-action: pan-y pinch-zoom;
+}
+.pv .pv-image { width: 100%; height: 100%; min-height: 0; object-fit: contain; user-select: none; }
+.pv-error { position: absolute; inset: auto 12% 20px; padding: 8px 12px; text-align: center; font: 14px/1.4 var(--sans,sans-serif); background: #201f1c; }
+.pv-dimensions { position: absolute; right: 14px; bottom: 12px; background: #161917b8; color: #e3e0d3; padding: 3px 6px; border-radius: 3px; font-size: 10px; letter-spacing: .5px; }
+.pv-dimensions:empty { display: none; }
+.pv-controls { display: flex; justify-content: center; align-items: center; gap: 20px; padding: 11px 20px; border-top: 1px solid #45473f; }
+.pv-thumbs { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; }
+.pv .pv-thumb { display: block; border-radius: 5px; overflow: hidden; width: 48px; height: 54px; padding: 2px; background: #282b25; border: 1px solid #56574b; cursor: pointer; }
+.pv .pv-thumb img { width: 100%; height: 100%; border-radius: 2px; object-fit: cover; }
+.pv .pv-thumb[aria-current="true"] { border: 2px solid var(--pv-copper); padding: 1px; background: #0f1310; }
+@media(max-width:700px) {
+  .pv { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; border: 0; }
+  .pv-head { gap: 8px; padding: max(env(safe-area-inset-top), 12px) 12px 12px; }
+  .pv-type { font-size: 10px; }
+  .pv .pv-download { padding: 0 8px; gap: 5px; font-size: 13px; }
+  .pv-stage { padding: 5px 0; }
+  .pv-controls { gap: clamp(3px, 1.7vw, 12px); padding: 10px 6px max(10px,env(safe-area-inset-bottom)); }
+  .pv-thumbs { gap: clamp(2px, .9vw, 6px); }
+  .pv .pv-thumb { width: clamp(29px, 9vw, 46px); height: 46px; }
+  .pv .pv-arrow { width: 38px; height: 44px; }
+}
+@media(max-height:460px) and (orientation:landscape) {
+  .pv { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
+  .pv-frame { grid-template: auto 1fr / minmax(230px, 34%) 1fr; }
+  .pv-stage { grid-column: 2; grid-row: 1 / 3; }
+  .pv-head { flex-wrap: wrap; align-content: flex-start; }
+  .pv-heading { width: 100%; }
+  .pv-controls { align-self: end; gap: 6px; padding: 8px; flex-wrap: wrap; }
+  .pv-thumbs { order: -1; width: 100%; }
+  .pv .pv-thumb { width: 29px; height: 39px; }
+}

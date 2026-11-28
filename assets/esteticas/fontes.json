@@ -1,0 +1,84 @@
+{
+  "colecao": "Estéticas apresentadas na vitrine pública da Pulsar Academy",
+  "pagina": "https://pulsarlabz.com.br/academy",
+  "imagens": [
+    {
+      "arquivo": "est-porcelana.webp",
+      "largura": 240,
+      "altura": 342,
+      "url": "https://pulsarlabz.com.br/labz/assets/p/est-porcelana.webp"
+    },
+    {
+      "arquivo": "est-brasa.webp",
+      "largura": 240,
+      "altura": 342,
+      "url": "https://pulsarlabz.com.br/labz/assets/p/est-brasa.webp"
+    },
+    {
+      "arquivo": "est-didatico.webp",
+      "largura": 240,
+      "altura": 342,
+      "url": "https://pulsarlabz.com.br/labz/assets/p/est-didatico.webp"
+    },
+    {
+      "arquivo": "est-noite-azul.webp",
+      "largura": 240,
+      "altura": 426,
+      "url": "https://pulsarlabz.com.br/labz/assets/p/est-noite-azul.webp"
+    },
+    {
+      "arquivo": "est-dourado.webp",
+      "largura": 240,
+      "altura": 342,
+      "url": "https://pulsarlabz.com.br/labz/assets/p/est-dourado.webp"
+    },
+    {
+      "arquivo": "est-massinha.webp",
+      "largura": 240,
+      "altura": 426,
+      "url": "https://pulsarlabz.com.br/labz/assets/p/est-massinha.webp"
+    },
+    {
+      "arquivo": "est-halo.webp",
+      "largura": 240,
+      "altura": 342,
+      "url": "https://pulsarlabz.com.br/labz/assets/p/est-halo.webp"
+    },
+    {
+      "arquivo": "est-laboratorio-branco.webp",
+      "largura": 240,
+      "altura": 426,
+      "url": "https://pulsarlabz.com.br/labz/assets/p/est-laboratorio-branco.webp"
+    },
+    {
+      "arquivo": "est-noturno.webp",
+      "largura": 240,
+      "altura": 342,
+      "url": "https://pulsarlabz.com.br/labz/assets/p/est-noturno.webp"
+    },
+    {
+      "arquivo": "est-coral.webp",
+      "largura": 240,
+      "altura": 426,
+      "url": "https://pulsarlabz.com.br/labz/assets/p/est-coral.webp"
+    },
+    {
+      "arquivo": "est-verde-agua.webp",
+      "largura": 240,
+      "altura": 426,
+      "url": "https://pulsarlabz.com.br/labz/assets/p/est-verde-agua.webp"
+    },
+    {
+      "arquivo": "est-ambar.webp",
+      "largura": 240,
+      "altura": 426,
+      "url": "https://pulsarlabz.com.br/labz/assets/p/est-ambar.webp"
+    },
+    {
+      "arquivo": "coracao-academy.jpg",
+      "largura": 480,
+      "altura": 854,
+      "url": "https://pulsarlabz.com.br/labz/assets/area-cardiologia.jpg"
+    }
+  ]
+}

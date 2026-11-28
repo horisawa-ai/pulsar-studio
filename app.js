@@ -173,8 +173,21 @@
         updateOfflineStatus();
       }
     });
-    navigator.serviceWorker.addEventListener('controllerchange', () => askWorker(navigator.serviceWorker.controller));
-    navigator.serviceWorker.register(new URL('./sw.js', document.baseURI)).then(() => {
+    let hasController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      askWorker(navigator.serviceWorker.controller);
+      if (hasController && !document.getElementById('pulsar-update')) {
+        const button = document.createElement('button');
+        button.id = 'pulsar-update';
+        button.type = 'button';
+        button.className = 'app-update';
+        button.textContent = 'Abrir a versão atualizada';
+        button.addEventListener('click', () => window.location.reload());
+        document.body.append(button);
+      }
+      hasController = true;
+    });
+    navigator.serviceWorker.register(new URL('./sw.js', document.baseURI), {updateViaCache: 'none'}).then(() => {
       navigator.serviceWorker.ready.then(registration => askWorker(registration.active));
     }).catch(() => { /* Files can still be downloaded normally when online. */ });
   }
