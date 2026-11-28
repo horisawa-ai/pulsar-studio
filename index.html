@@ -43,16 +43,31 @@
       <p hidden data-install-help role="status"></p>
     </header>
     <main id="conteudo">
-      <section class="desk-banner shell" aria-labelledby="desk-title">
-        <div class="desk-copy">
-          <p class="desk-date"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg><time id="desk-date">Estúdio Pulsar</time></p>
-          <h1 id="desk-title">Bíblia do <em>marketing.</em></h1>
-          <div class="desk-actions">
-            <button type="button" class="button desk-primary" data-planner-new><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Programar post</button>
-            <button type="button" class="button desk-secondary" data-planner-idea><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4m-5-6a6 6 0 1 1 6 0c-.8.7-1.1 1.5-1.1 2H10c0-.6-.2-1.4-1-2Z"/></svg>Capturar ideia</button>
-          </div>
+      <section class="artdesk shell" aria-label="Mesa editorial">
+        <div class="artdesk-dateline"><span>Bíblia do marketing</span><time id="desk-date">Estúdio Pulsar</time></div>
+        <div class="artdesk-layout">
+          <article class="work-order" aria-labelledby="work-title">
+            <div class="work-label"><span class="work-marker" aria-hidden="true"></span><span data-work-label>Próxima publicação</span></div>
+            <div class="work-titlebox" aria-live="polite"><p id="work-series">Universo</p><h1 id="work-title">Da galáxia ao vaso</h1></div>
+            <p id="work-description">Apresente o enquadramento que conecta duas cenas de Universo e leve o público à Pulsar Academy.</p>
+            <p class="work-metadata"><span id="work-format">Stories</span><span id="work-date"></span><span id="work-status"></span></p>
+            <div class="work-actions"><a class="work-primary" id="work-open" href="#agenda">Abrir briefing <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+            <div class="work-quick"><button type="button" data-planner-new><span aria-hidden="true">+</span> Novo post</button><button type="button" data-planner-idea><span aria-hidden="true">+</span> Capturar ideia</button></div>
+          </article>
+          <figure class="plate-viewer" aria-label="Seleção do acervo visual da Pulsar Academy">
+            <div class="plate-stage" id="plate-stage">
+              <img class="plate-master" id="plate-master" src="assets/pranchas/coracao.webp" width="480" height="854" fetchpriority="high" alt="Prancha da Pulsar mostrando um coração em resina transparente.">
+              <div class="plate-overlay"></div>
+              <div class="plate-top"><span class="plate-stamp">Acervo visual</span><span class="plate-position" id="plate-position">01 / 03</span></div>
+              <figcaption class="plate-caption" aria-live="polite" aria-atomic="true"><span id="plate-field">Cardiologia</span><strong id="plate-title">Coração</strong></figcaption>
+            </div>
+            <div class="plate-foot"><div class="plate-thumbs" role="group" aria-label="Selecionar prancha científica">
+              <button type="button" data-plate="coracao" aria-label="Mostrar prancha Coração" aria-controls="plate-stage" aria-pressed="true"><img src="assets/pranchas/coracao.webp" alt=""><span>Coração</span></button>
+              <button type="button" data-plate="pele" aria-label="Mostrar prancha Pele" aria-controls="plate-stage" aria-pressed="false"><img src="assets/pranchas/pele.webp" alt=""><span>Pele</span></button>
+              <button type="button" data-plate="molar" aria-label="Mostrar prancha Molar" aria-controls="plate-stage" aria-pressed="false"><img src="assets/pranchas/molar.webp" alt=""><span>Molar</span></button>
+            </div><div class="plate-utilities"><button type="button" id="plate-idea" class="plate-idea">Criar ideia com esta prancha <span aria-hidden="true">+</span></button><a href="#colecao-esteticas" class="plate-link">Explorar acervo <span aria-hidden="true">↗</span></a></div></div>
+          </figure>
         </div>
-        <div class="desk-optics" aria-hidden="true"><div class="optic-glow"></div><div class="optic-shadow"></div><div class="optic-sheet sheet-back"></div><div class="optic-sheet sheet-middle"></div><div class="optic-sheet sheet-front"><i></i><i></i><i></i></div></div>
       </section>
       <section id="agenda" aria-label="Agenda e banco de ideias"><div id="planner-root"></div></section>
       <div id="atlas-slot"></div>

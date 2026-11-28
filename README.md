@@ -8,6 +8,12 @@ Escolha **Instalar app**. No Safari, use **Compartilhar → Adicionar à Tela de
 
 A agenda, os resultados e as ideias ficam no navegador usado naquele aparelho. Use o backup JSON da agenda para transferi-los. As fotos pessoais do Atlas ficam em IndexedDB no mesmo navegador. Os 12 estudos estéticos para baixar vêm da vitrine pública da Academy.
 
+## Direção de arte da abertura
+
+A composição usa as pranchas de cardiologia, dermatologia e odontologia já publicadas pela Pulsar Academy. A origem de cada imagem está em `assets/pranchas/fontes.json` na versão do GitHub Pages.
+
+Duas referências consultadas no catálogo da 21st.dev orientaram a implementação. O [Editorial Image Hero, de felipemenezes098](https://cdn.21st.dev/user_felipemenezes098/hero-07/default/preview.1787581609067.webp), inspirou a relação entre fotografia e título. O [Thumbnail Slider, de uilayout.contact](https://cdn.21st.dev/user_2zAsvSHo1IeJGKtSjJ3uR1N1Cd7/thumbnail-slider/default/preview.1787331865239.png), inspirou a escolha da imagem por miniaturas.
+
 ## Atualizar conteúdo
 
 - `campanha.js` contém os posts, as ideias e os guias. Preserve os IDs ao revisar uma peça para manter as alterações locais do usuário.

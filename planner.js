@@ -129,14 +129,51 @@
     return '<svg class="pl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(symbols[name]||'')+'</svg>';
   };
   const opt=(values,current)=>values.map(v=>'<option value="'+esc(v)+'"'+(v===current?' selected':'')+'>'+esc(v)+'</option>').join('');
-  const chip=(st)=>'<span class="pl-chip tone-'+statuses.indexOf(st)+'">'+esc(st)+'</span>';
   const fmtKey=f=>({Reel:'RL',Stories:'ST',Carrossel:'CR',Feed:'FD','Anúncio':'AD','E-mail':'EM',Outro:'OT'}[f]||'OT');
   const button=(act,title,key='',cls='')=>'<button type="button" class="pl-btn '+cls+'" data-pl-action="'+act+'"'+(key?' data-key="'+esc(key)+'"':'')+'>'+title+'</button>';
   const changeStatus=(p)=>'<label class="pl-state-select"><span class="pl-visually-hidden">Status de '+esc(p.title)+'</span><select data-pl-status="'+esc(p.key)+'">'+opt(statuses,p.status)+'</select></label>';
+  function comparePosts(a,b){
+    return a.date.localeCompare(b.date) || (a.time || '99').localeCompare(b.time || '99') ||
+      a.title.localeCompare(b.title,'pt-BR') || a.key.localeCompare(b.key);
+  }
   function shownPosts(){
     return active('posts').filter(p=>(!filterFormat||p.format===filterFormat)&&(!filterStatus||p.status===filterStatus))
-      .sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'99').localeCompare(b.time||'99')||a.title.localeCompare(b.title,'pt-BR'));
+      .sort(comparePosts);
   }
+  function getNextPost(){
+    const currentDate = today();
+    const post = active('posts')
+      .filter(item => item.date >= currentDate && item.status !== 'Publicado')
+      .sort(comparePosts)[0];
+    if(!post) return null;
+    const {key, date, time, title, status, format, notes} = post;
+    return {id:key, date, time, title, status, format, notes, hasBrief:Boolean(notes || post.asset)};
+  }
+  function openBrief(id){
+    const record = findRecord(state, 'posts', id);
+    if(!record || record.removed) return false;
+    const post = merged(record);
+    if(filterFormat && post.format !== filterFormat){
+      filterFormat = '';
+      root.querySelector('[data-pl-format]').value = '';
+    }
+    if(filterStatus && post.status !== filterStatus){
+      filterStatus = '';
+      root.querySelector('[data-pl-filter-status]').value = '';
+    }
+    selectDate(post.date);
+    render();
+    const card = root.querySelector('[data-pl-post="'+CSS.escape(id)+'"]');
+    if(!card) return false;
+    const detail = card.querySelector('.pl-brief');
+    if(detail) detail.open = true;
+    const mast = document.querySelector('.mast');
+    if(mast) card.style.scrollMarginTop = (mast.getBoundingClientRect().height + 14) + 'px';
+    card.focus({preventScroll:true});
+    card.scrollIntoView({block:'start', behavior:'instant'});
+    return true;
+  }
+  const signalUpdate = () => window.dispatchEvent(new Event('pulsar:planner-update'));
   function calendarDates(){
     if(mode==='week')return Array.from({length:7},(_,i)=>shift(weekStart,i));
     const first=selected.slice(0,8)+'01';
@@ -165,7 +202,7 @@
   function postHTML(p){
     const observed=Object.keys(metrics).filter(k=>Number.isInteger(p[k]));
     const results=observed.length?'<p class="pl-result">'+observed.map(k=>esc(metrics[k])+' <strong>'+p[k].toLocaleString('pt-BR')+'</strong>').join(' · ')+'</p>':'';
-    return '<article class="pl-post"><div class="pl-post-mark" aria-hidden="true">'+esc(fmtKey(p.format))+'</div><div class="pl-post-copy"><div class="pl-kicker">'+esc(p.format)+(p.time?' · '+esc(p.time):'')+'</div><h4>'+esc(p.title)+'</h4>'+
+    return '<article class="pl-post" tabindex="-1" data-pl-post="'+esc(p.key)+'"><div class="pl-post-mark" aria-hidden="true">'+esc(fmtKey(p.format))+'</div><div class="pl-post-copy"><div class="pl-kicker">'+esc(p.format)+(p.time?' · '+esc(p.time):'')+'</div><h4>'+esc(p.title)+'</h4>'+
       '<div class="pl-post-actions">'+changeStatus(p)+button('edit',icon('edit')+'Editar',p.key,'pl-link')+'</div>'+results+
       (p.notes||p.asset?'<details class="pl-brief"><summary>Roteiro e material</summary>'+
         (p.notes?'<p>'+esc(p.notes)+'</p>':'')+(p.asset?'<a href="'+esc(p.asset)+'"'+(p.asset.startsWith('#')?'':' target="_blank" rel="noopener"')+'>Abrir material associado ↗</a>':'')+'</details>':'')+'</div></article>';
@@ -208,7 +245,8 @@
     const visible=allIdeas?ideas:ideas.slice(0,3);
     root.querySelector('[data-pl-ideas]').innerHTML=(ideas.length?'<div class="pl-idea-grid">'+visible.map(i=>
       '<article class="pl-idea"><span class="pl-kicker">'+esc(i.format)+'</span><h3>'+esc(i.title)+'</h3>'+
-      (i.notes?'<p>'+esc(i.notes.split('\n')[0])+'</p>':'')+'<div class="pl-idea-actions">'+button('convert',icon('calendar')+'Agendar',i.key,'pl-link')+button('edit-idea','Editar',i.key,'pl-link')+'</div></article>').join('')+'</div>':'<p class="pl-blank">Capture a primeira ideia da campanha.</p>')+
+      (i.notes?'<p>'+esc(i.notes.split('\n')[0])+'</p>':'')+'<div class="pl-idea-actions">'+button('convert',icon('calendar')+'Agendar',i.key,'pl-link')+button('edit-idea','Editar',i.key,'pl-link')+
+      (i.asset?'<a class="pl-btn pl-link" href="'+esc(i.asset)+'" target="_blank" rel="noopener">Ver referência ↗</a>':'')+'</div></article>').join('')+'</div>':'<p class="pl-blank">Capture a primeira ideia da campanha.</p>')+
       (ideas.length>3?button('more-ideas',allIdeas?'Mostrar menos ideias':'Ver todas as '+ideas.length+' ideias','','pl-soft'):'');
     if(retained && !focused.isConnected){
       const selector='['+retained.marker+'="'+CSS.escape(retained.value)+'"]'+(retained.key?'[data-key="'+CSS.escape(retained.key)+'"]':'');
@@ -220,7 +258,7 @@
   function write(change,message){
     const run=()=>{
       if(!volatile)state=readDisk();
-      change(state);state=withSeed(state);persist();render();
+      change(state);state=withSeed(state);persist();render();signalUpdate();
       if(message)notify(message+(warning?' '+warning:''));
     };
     if(navigator.locks?.request)return navigator.locks.request(KEY,run);
@@ -248,13 +286,14 @@
     '<div class="pl-fields" data-post-field><label>Data<input required type="date" name="date"></label><label>Horário <small>(opcional)</small><input type="time" name="time"></label></div>'+
     '<label>Roteiro, copy ou observações<textarea maxlength="16000" name="notes" rows="5"></textarea></label>'+
     '<details class="pl-metrics" data-post-field><summary>Resultado da publicação</summary><p>Registre apenas matrículas atribuídas à peça. Deixe em branco o que ainda não mediu.</p><div class="pl-metric-inputs">'+Object.entries(metrics).map(([name,label])=>'<label>'+label+'<input type="number" inputmode="numeric" name="'+name+'" min="0" max="999999999" step="1"></label>').join('')+'</div></details>'+
+    '<a class="pl-link" data-pl-origin target="_blank" rel="noopener" hidden>Ver referência ↗</a>'+
     '<p class="pl-form-error" role="alert"></p><footer><button type="button" class="pl-btn pl-delete" data-pl-remove>Excluir</button><button type="button" class="pl-btn" data-pl-dismiss>Cancelar</button><button type="submit" class="pl-btn pl-primary">Salvar</button></footer></form>';
   document.body.append(dialog);
   const form=dialog.querySelector('form'),formEl=name=>form.elements.namedItem(name);
-  function openEditor(type,key=null,fromIdea=false){
+  function openEditor(type,key=null,fromIdea=false,draft=null){
     const sourceType=fromIdea?'ideas':type,record=key?findRecord(state,sourceType,key):null;
     if(key&&(!record||record.removed))return;
-    const value=record?merged(record):{title:'',format:'Reel',notes:'',asset:''};
+    const value=record?merged(record):{title:'',format:'Reel',notes:'',asset:'',...draft};
     if(type==='posts'&&(!record||fromIdea))Object.assign(value,{date:selected,time:'',status:'Planejado',reach:null,clicks:null,orders:null});
     focusBack=document.activeElement instanceof HTMLElement?document.activeElement:null;
     editing={type,key,fromIdea,original:{...value},saving:false};
@@ -263,10 +302,26 @@
     form.querySelector('.pl-metrics').open=type==='posts'&&Object.keys(metrics).some(k=>Number.isInteger(value[k]));
     for(const el of form.querySelectorAll('[data-post-field]'))el.hidden=type!=='posts';
     for(const name of ['status','date','time',...Object.keys(metrics)])formEl(name).disabled=type!=='posts';
+    const origin = form.querySelector('[data-pl-origin]');
+    origin.hidden = !value.asset;
+    if(value.asset) origin.setAttribute('href',value.asset);
+    else origin.removeAttribute('href');
     form.querySelector('[data-pl-remove]').hidden=!key||fromIdea;
     form.querySelector('.pl-form-error').textContent='';
     form.querySelector('[type=submit]').disabled=false;
     dialog.showModal(); formEl('title').focus();
+  }
+  function openPlateIdea(input){
+    if(dialog.open || !input || typeof input !== 'object') return false;
+    const {titulo, notas, origem} = input;
+    if(typeof titulo !== 'string' || !validField('title',titulo) ||
+       typeof notas !== 'string' || !validField('notes',notas) ||
+       typeof origem !== 'string' || !origem || safeAsset(origem) !== origem) return false;
+    const validOrigin = origem.startsWith('#') ? Boolean(document.getElementById(origem.slice(1))) :
+      /\.(?:jpe?g|webp|png|avif|gif)$/i.test(origem);
+    if(!validOrigin) return false;
+    openEditor('ideas', null, false, {title:titulo.trim(), notes:notas.trim(), asset:origem});
+    return true;
   }
   dialog.querySelectorAll('[data-pl-dismiss]').forEach(b=>b.addEventListener('click',()=>dialog.close()));
   dialog.addEventListener('close',()=>{
@@ -373,6 +428,12 @@
     if(e.target.closest('[data-planner-new]'))openEditor('posts');
     else if(e.target.closest('[data-planner-idea]'))openEditor('ideas');
   });
-  window.addEventListener('storage',e=>{if((e.key===KEY||e.key===null)&&!volatile){state=readDisk();render();}});
+  window.PulsarPlanner = Object.freeze({getNextPost,openBrief,openPlateIdea});
+  window.addEventListener('storage',e=>{
+    if((e.key===KEY||e.key===null)&&!volatile){state=readDisk();render();signalUpdate();}
+  });
+  window.addEventListener('pageshow',signalUpdate);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)signalUpdate();});
   render();
+  signalUpdate();
 })();

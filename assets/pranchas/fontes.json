@@ -1,0 +1,26 @@
+[
+  {
+    "arquivo": "coracao.webp",
+    "legenda": "Coração",
+    "credito": "Pulsar Academy",
+    "origem": "https://pulsarlabz.com.br/labz/assets/area-cardiologia.jpg",
+    "largura": 480,
+    "altura": 854
+  },
+  {
+    "arquivo": "pele.webp",
+    "legenda": "Corte da pele",
+    "credito": "Pulsar Academy",
+    "origem": "https://pulsarlabz.com.br/labz/assets/area-dermatologia.jpg",
+    "largura": 480,
+    "altura": 854
+  },
+  {
+    "arquivo": "molar.webp",
+    "legenda": "Molar",
+    "credito": "Pulsar Academy",
+    "origem": "https://pulsarlabz.com.br/labz/assets/area-odontologia.jpg",
+    "largura": 480,
+    "altura": 854
+  }
+]
